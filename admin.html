@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration — Platud</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b6b44">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--b:#0b6b44;--o:#b35500;--bg:#fbf8f1;--t:#12281f;--g:#5f7268;--r:#b3261e;--line:#e3dcc9;--band:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2760%27%20height%3D%2716%27%3E%3Crect%20width%3D%2760%27%20height%3D%2716%27%20fill%3D%27%230b6b44%27%2F%3E%3Cpath%20d%3D%27M0%208l7.5-8%207.5%208-7.5%208z%27%20fill%3D%27%23f77f00%27%2F%3E%3Cpath%20d%3D%27M15%208l7.5-8%207.5%208-7.5%208z%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20d%3D%27M30%208l7.5-8%207.5%208-7.5%208z%27%20fill%3D%27%23f77f00%27%2F%3E%3Cpath%20d%3D%27M45%208l7.5-8%207.5%208-7.5%208z%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20d%3D%27M0%201.5h60M0%2014.5h60%27%20stroke%3D%27%23e0a800%27%20stroke-width%3D%271.6%27%2F%3E%3C%2Fsvg%3E")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+[hidden]{display:none!important}
+.band{height:16px;background:var(--band) repeat-x 0 0/60px 16px}
+main{max-width:1120px;margin:0 auto;padding:0 16px 80px}
+h1{font-size:22px;line-height:1.2;margin:0}
+h2{font-size:18px;margin:0 0 6px}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--g)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}
+button.danger{background:var(--r);border-color:var(--r);color:#fff;font-weight:600}
+button.quiet-danger{color:var(--r);border-color:#e4b9b5}
+:focus-visible{outline:3px solid #f77f00;outline-offset:2px}
+input[type=email],input[type=password],input[type=search],input[type=text]{width:100%;min-height:44px;padding:0 12px;border:1px solid #c9c0aa;border-radius:10px;background:#fff}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.err{color:var(--r);font-weight:600;min-height:1.4em;margin-top:10px}
+
+/* connexion */
+.login{max-width:420px;margin:48px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.login .inner{padding:22px 22px 26px}
+.login .lead{color:var(--g);margin-top:6px}
+.login button{width:100%;margin-top:18px;min-height:46px}
+
+/* en-tête */
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px 0 4px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.brand img{border-radius:10px}
+.brand p{color:var(--g);overflow-wrap:anywhere}
+.top-actions{display:flex;gap:8px}
+
+/* chiffres */
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:18px 0 8px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.figures div{display:flex;flex-direction:column-reverse;padding:14px 16px;background:#fff}
+.figures dt{font-size:13px;color:var(--g)}
+.figures dd{margin:0;font-size:28px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.figures dd.warn{color:var(--o)}
+.privacy{color:var(--g);font-size:13px;margin:0 0 22px}
+
+/* onglets */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:10px 10px 0 0;background:none;color:var(--g);font-weight:600;white-space:nowrap;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--b);border-bottom-color:var(--o)}
+.panel{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px}
+.panel .head{padding:16px 16px 4px}
+.panel .head p{color:var(--g)}
+.search{padding:12px 16px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end}
+.search div{flex:1 1 260px}
+.search label{margin:0 0 6px}
+.search .count{color:var(--g);padding-bottom:10px}
+.scroll{overflow-x:auto}
+
+/* tableaux */
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 12px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--g);background:#faf6ea}
+td.num{font-variant-numeric:tabular-nums}
+td.actions{white-space:nowrap}
+td.actions button+button{margin-left:8px}
+td.empty{color:var(--g);text-align:center;padding:36px 16px}
+.mail{min-width:230px;overflow-wrap:anywhere;font-weight:600}
+td[data-label="Inscrit le"]{white-space:nowrap}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#e3f1ea;color:var(--b);font-size:12px;font-weight:700}
+
+/* état */
+.status{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);padding:11px 18px;border-radius:12px;color:#fff;font-weight:600;box-shadow:0 8px 24px #0003}
+.status:empty{display:none}
+.status.ok{background:var(--b)}
+.status.bad{background:var(--r)}
+
+/* bandeau « mot de passe par défaut » */
+.alert{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 0;padding:12px 16px;border:1px solid #e8c48a;border-radius:12px;background:#fff4df;color:#6b3b00}
+.alert p{font-weight:600}
+.alert button{background:var(--o);border-color:var(--o);color:#fff;font-weight:600}
+.hint{color:var(--g);font-size:13px;margin-top:6px}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin:14px 0 0}
+.check input{width:18px;height:18px}
+#credDlg{width:min(94vw,500px)}
+#credDlg h2{margin-bottom:2px}
+#credDlg fieldset{border:0;border-top:1px solid var(--line);margin:18px 0 0;padding:4px 0 0}
+#credDlg legend{padding:0 8px 0 0;font-size:13px;font-weight:700;color:var(--g)}
+
+/* fenêtre de confirmation */
+dialog{width:min(92vw,460px);padding:22px;border:0;border-radius:16px;color:var(--t)}
+dialog::backdrop{background:#12281f99}
+dialog p{margin:8px 0 0}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+
+/* téléphone : chaque ligne devient une fiche */
+@media (max-width:760px){
+  table[role=table],table[role=table] tbody,table[role=table] tr,table[role=table] td{display:block}
+  table[role=table] thead{position:absolute;left:-9999px}
+  table[role=table] tr{padding:12px 16px;border-top:1px solid var(--line)}
+  table[role=table] td{padding:2px 0;border:0}
+  table[role=table] td.mail{min-width:0}
+  table[role=table] td[data-label]::before{content:attr(data-label) " : ";color:var(--g)}
+  table[role=table] td.actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;white-space:normal}
+  table[role=table] td.actions button+button{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){button{transition:border-color .15s}}
+
+/* ===== Nouveau design : même univers que l'appli (vert, orange, crème, cartes arrondies) ===== */
+:root{--b2:#009e60;--gold:#e0a800;--soft:#e4f1e9;--sh:0 4px 14px #009e6018}
+body{font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#e9e2d0}
+main{max-width:1180px;padding:0 16px 80px}
+.top{margin:0 -16px;padding:18px 20px;background:linear-gradient(135deg,var(--b),#08523a);color:#fff;border-radius:0 0 24px 24px}
+.top h1{font-weight:800}.brand p{color:#cfe8da}
+.top button{background:#ffffff1f;border-color:#ffffff40;color:#fff;border-radius:30px}
+.top button:hover:not(:disabled){background:#ffffff33;border-color:#fff}
+button{border-radius:30px}button.primary{background:var(--b)}
+.hero{display:grid;grid-template-columns:1fr minmax(0,300px);gap:18px;align-items:center;margin:18px 0;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(120deg,var(--b) 40%,var(--b2));box-shadow:var(--sh);overflow:hidden}
+.hero h2{font-size:24px;font-weight:800;margin:0 0 6px}.hero p{color:#e4f4ea}
+.hero .pill{display:inline-block;margin:10px 8px 0 0;padding:4px 12px;border-radius:20px;background:#ffffff26;font-size:13px;font-weight:600}
+.hero .pic{height:140px;border-radius:18px;background:#ffffff1f;overflow:hidden;transform:rotate(1.5deg);border:3px solid #fff}
+.hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tabs{background:var(--soft);border:0;border-radius:24px;padding:4px;margin:6px 0 14px;gap:2px}
+.tabs button{border:0;border-radius:20px;margin:0;color:var(--g);font-weight:700;font-size:14px;min-height:38px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--b);box-shadow:0 2px 8px #0002}
+.panel{background:#fff;border:0;border-radius:20px;box-shadow:var(--sh)}
+.panel.free{background:none;box-shadow:none}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:none;border:0;border-radius:0;overflow:visible;margin:0 0 14px}
+.figures div{flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:12px;border-radius:18px;box-shadow:var(--sh);padding:14px}
+.figures .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--soft)}
+.figures .tx{display:flex;flex-direction:column-reverse}
+.figures dd{font-size:26px;font-weight:800}.figures dt{font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:14px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh);min-width:0}
+.card h3{margin:0;font-size:16px;font-weight:800}.card .sub{color:var(--g);font-size:13px;margin:2px 0 10px}
+.card.wide{grid-column:1/-1}
+svg.chart{width:100%;height:auto;display:block}svg.chart text{font:11px system-ui,sans-serif;fill:#5f7268}
+.legend{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:13px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:8px}.legend b{float:right}
+.donutwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.donutwrap svg{width:150px;flex:none}.donutwrap .legend{flex:1;min-width:150px}
+.hb{display:grid;gap:9px}.hb .l{display:flex;justify-content:space-between;font-size:13px;gap:8px}.hb .l span:first-child{overflow-wrap:anywhere}
+.hb .t{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.hb .t i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b),var(--b2))}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.list li:first-child{border-top:0}.list span:last-child{color:var(--g);white-space:nowrap}
+.watch li{align-items:center}.watch .ok{color:var(--b);font-weight:700}.watch .warn{color:var(--o);font-weight:700}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:16px}
+.imgcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.imgcard .ph{height:150px;background:linear-gradient(135deg,var(--soft),#ffe2b8);display:grid;place-items:center;color:var(--g);font-size:13px;text-align:center;padding:8px}
+.imgcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.imgcard .bd{padding:12px 14px 14px}.imgcard h3{margin:0 0 2px;font-size:16px}.imgcard p{color:var(--g);font-size:13px;margin-bottom:10px}
+.imgcard .act{display:flex;gap:8px;flex-wrap:wrap}.imgcard .tag{margin:0 0 8px}.tag.o{background:#fff0dc;color:var(--o)}
+.note{padding:0 16px 16px;color:var(--g);font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:16px}.kv div{background:#faf6ea;border-radius:14px;padding:12px}.kv dt{font-size:12px;color:var(--g)}.kv dd{margin:2px 0 0;font-weight:800;font-size:18px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{height:110px}.grid{grid-template-columns:1fr}}
+
+/* ===== Couleurs plus vives ===== */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%230b6b44' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' opacity='.09'%3E%3Cg transform='translate(24 28) rotate(-12)'%3E%3Cpath d='M0 10 L22 0 L44 10 L22 20Z'/%3E%3Cpath d='M9 15v10c8 6 18 6 26 0V15'/%3E%3C/g%3E%3Cg transform='translate(104 22) rotate(10)'%3E%3Cpath d='M0 6c8-4 16-4 22 2c6-6 14-6 22-2v26c-8-4-16-4-22 2c-6-6-14-6-22-2Z'/%3E%3Cpath d='M22 8v26'/%3E%3C/g%3E%3Cg transform='translate(30 112) rotate(35)'%3E%3Crect width='46' height='9' rx='2'/%3E%3C/g%3E%3Cg transform='translate(108 108)' stroke='%23f77f00'%3E%3Ccircle cx='20' cy='20' r='17'/%3E%3Cpath d='M20 9v12l8 5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.top{background:linear-gradient(120deg,#08523a,var(--b) 55%,var(--b2))}
+.hero{background:linear-gradient(120deg,#08523a,var(--b) 45%,var(--b2) 80%,#f7a43a)}
+.tabs{background:#fff;box-shadow:var(--sh)}.tabs button[aria-selected=true]{background:var(--b);color:#fff}
+.figures div{border:0;color:#fff}.figures dt,.figures dd{color:#fff}.figures .ic{display:none}
+.figures div:nth-child(1){background:linear-gradient(135deg,#0b6b44,#009e60)}.figures div:nth-child(2){background:linear-gradient(135deg,#e56f00,#ffa23a)}
+.figures div:nth-child(3){background:linear-gradient(135deg,#a67c00,#e0a800)}.figures div:nth-child(4){background:linear-gradient(135deg,#08523a,#2a8a68)}
+.figures div:nth-child(5){background:linear-gradient(135deg,#b3261e,#e0574f)}.figures div:nth-child(6){background:linear-gradient(135deg,#9a4a00,#d97706)}
+.card{border-top:4px solid var(--o)}.card:nth-child(even){border-top-color:var(--b2)}
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.lvl{border:1px solid var(--line);border-radius:16px;padding:14px;border-top:5px solid var(--b)}
+.lvl h4{margin:0 0 8px;font-size:17px}.lvl label{display:block;font-size:12px;font-weight:700;color:var(--g);margin:8px 0 3px}
+.lvl input,.lvl select,.lvl textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lvl input[type=color]{padding:2px;height:38px}.lvl .act{display:flex;gap:8px;margin-top:12px}
+.card.wide svg.chart{max-height:230px}
+
+/* filigrane:begin (copie de css/filigrane.css : la CSP de l'administration n'autorise que les styles intégrés) */
+/* Platud : filigranes animés dans les espaces vides (motifs scolaires qui dérivent très lentement).
+   Deux calques fixes derrière tout le contenu, déplacés par transform (aucun recalcul de mise en page).
+   Coupés avec « réduire les animations » et le mode calme. Les images sont intégrées (aucune requête, aucun suivi). */
+:root{--fili-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%0A%3Cg fill='none' stroke='%230b6b44' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' opacity='.15'%3E%0A%3Cg transform='translate(18 34) rotate(-12)'%3E%3Cpath d='M0 12L24 0l24 12-24 12z'/%3E%3Cpath d='M10 18v11c9 7 19 7 28 0V18'/%3E%3Cpath d='M48 12v15'/%3E%3C/g%3E%0A%3Cg transform='translate(128 18) rotate(7)'%3E%3Cpath d='M0 5q12-5 24 2 12-7 24-2v28q-12-5-24 2-12-7-24-2z'/%3E%3Cpath d='M24 7v28'/%3E%3C/g%3E%0A%3Cg transform='translate(184 92) rotate(32)'%3E%3Cpath d='M0 34l4-11L30-3l8 8L12 31z'/%3E%3Cpath d='M25 2l8 8'/%3E%3C/g%3E%0A%3Cg transform='translate(26 124) rotate(-8)'%3E%3Cpath d='M16 0a12 12 0 0 0-7 22v5h14v-5A12 12 0 0 0 16 0z'/%3E%3Cpath d='M10 32h12M12 36h8'/%3E%3C/g%3E%0A%3Cg transform='translate(96 108)'%3E%3Cellipse cx='20' cy='20' rx='20' ry='7.5'/%3E%3Cellipse cx='20' cy='20' rx='20' ry='7.5' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='20' ry='7.5' transform='rotate(120 20 20)'/%3E%3Ccircle cx='20' cy='20' r='2.5'/%3E%3C/g%3E%0A%3Cg transform='translate(196 188) rotate(10)'%3E%3Cpath d='M12 0l3.5 8 8.5.8-6.4 5.7 1.9 8.4L12 18.4 4.5 22.9l1.9-8.4L0 8.8 8.5 8z'/%3E%3C/g%3E%0A%3Cg transform='translate(64 196)'%3E%3Cpath d='M0 8h18M9-1v18'/%3E%3C/g%3E%0A%3Cg transform='translate(60 74)'%3E%3Cpath d='M0 0h16M0 8h16'/%3E%3C/g%3E%0A%3C/g%3E%0A%3Cg fill='%23f77f00' opacity='.26'%3E%3Cpath d='M160 160l7 7-7 7-7-7z'/%3E%3Cpath d='M36 86l5 5-5 5-5-5z'/%3E%3Cpath d='M220 40l5 5-5 5-5-5z'/%3E%3C/g%3E%0A%3C/svg%3E");--fili-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%0A%3Cg fill='none' stroke='%230b6b44' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='.12'%3E%0A%3Cg transform='translate(30 40)'%3E%3Ccircle cx='28' cy='28' r='26'/%3E%3Cellipse cx='28' cy='28' rx='11' ry='26'/%3E%3Cpath d='M2 28h52M6 16h44M6 40h44'/%3E%3C/g%3E%0A%3Cg transform='translate(220 30) rotate(-6)'%3E%3Cpath d='M0 46V0l56 46z'/%3E%3Cpath d='M0 34h12v12'/%3E%3C/g%3E%0A%3Cg transform='translate(40 230)'%3E%3Cpath d='M0 22q16-34 32 0t32 0 32 0 32 0'/%3E%3C/g%3E%0A%3Cg transform='translate(250 210) rotate(24)'%3E%3Crect width='84' height='22' rx='3'/%3E%3Cpath d='M12 0v8M24 0v12M36 0v8M48 0v12M60 0v8M72 0v12'/%3E%3C/g%3E%0A%3Cg transform='translate(140 150)'%3E%3Ccircle cx='18' cy='18' r='15'/%3E%3Cpath d='M29 29l16 16'/%3E%3C/g%3E%0A%3Cg transform='translate(150 290) rotate(-10)'%3E%3Cpath d='M0 6c10-8 16 8 26 0v30c-10 8-16-8-26 0zM26 6c8-5 14 4 22 0v30c-8 4-14-5-22 0'/%3E%3C/g%3E%0A%3Cg transform='translate(300 120)'%3E%3Cpath d='M0 0h14M0 7h14M0 14h14'/%3E%3C/g%3E%0A%3C/g%3E%0A%3Cg fill='%23f77f00' opacity='.22'%3E%3Cpath d='M110 90l7 7-7 7-7-7z'/%3E%3Cpath d='M310 300l6 6-6 6-6-6z'/%3E%3Cpath d='M20 340l5 5-5 5-5-5z'/%3E%3C/g%3E%0A%3C/svg%3E");--fili-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%0A%3Cg fill='none' stroke='%23ffffff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' opacity='.09'%3E%0A%3Cg transform='translate(18 34) rotate(-12)'%3E%3Cpath d='M0 12L24 0l24 12-24 12z'/%3E%3Cpath d='M10 18v11c9 7 19 7 28 0V18'/%3E%3Cpath d='M48 12v15'/%3E%3C/g%3E%0A%3Cg transform='translate(128 18) rotate(7)'%3E%3Cpath d='M0 5q12-5 24 2 12-7 24-2v28q-12-5-24 2-12-7-24-2z'/%3E%3Cpath d='M24 7v28'/%3E%3C/g%3E%0A%3Cg transform='translate(184 92) rotate(32)'%3E%3Cpath d='M0 34l4-11L30-3l8 8L12 31z'/%3E%3Cpath d='M25 2l8 8'/%3E%3C/g%3E%0A%3Cg transform='translate(26 124) rotate(-8)'%3E%3Cpath d='M16 0a12 12 0 0 0-7 22v5h14v-5A12 12 0 0 0 16 0z'/%3E%3Cpath d='M10 32h12M12 36h8'/%3E%3C/g%3E%0A%3Cg transform='translate(96 108)'%3E%3Cellipse cx='20' cy='20' rx='20' ry='7.5'/%3E%3Cellipse cx='20' cy='20' rx='20' ry='7.5' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='20' ry='7.5' transform='rotate(120 20 20)'/%3E%3Ccircle cx='20' cy='20' r='2.5'/%3E%3C/g%3E%0A%3Cg transform='translate(196 188) rotate(10)'%3E%3Cpath d='M12 0l3.5 8 8.5.8-6.4 5.7 1.9 8.4L12 18.4 4.5 22.9l1.9-8.4L0 8.8 8.5 8z'/%3E%3C/g%3E%0A%3Cg transform='translate(64 196)'%3E%3Cpath d='M0 8h18M9-1v18'/%3E%3C/g%3E%0A%3Cg transform='translate(60 74)'%3E%3Cpath d='M0 0h16M0 8h16'/%3E%3C/g%3E%0A%3C/g%3E%0A%3Cg fill='%23f77f00' opacity='.26'%3E%3Cpath d='M160 160l7 7-7 7-7-7z'/%3E%3Cpath d='M36 86l5 5-5 5-5-5z'/%3E%3Cpath d='M220 40l5 5-5 5-5-5z'/%3E%3C/g%3E%0A%3C/svg%3E")}
+body{background-image:none!important}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{inset:-240px;background:var(--fili-a) 0 0/240px 240px}
+body::after{inset:-360px;background:var(--fili-b) 0 0/360px 360px;opacity:.8}
+[data-theme=dark] body::before,[data-theme=dark] body::after{filter:brightness(2.4)}
+/* l'application apprenant : la colonne laisse voir le filigrane */
+/* états vides : un filigrane plus présent, avec bords fondus */
+.empty,td.empty{position:relative;isolation:isolate}
+.empty::after,td.empty::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:var(--fili-a) 0 0/240px 240px;opacity:.9;
+  -webkit-mask:radial-gradient(70% 90% at 50% 50%,#000 20%,transparent 100%);mask:radial-gradient(70% 90% at 50% 50%,#000 20%,transparent 100%)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes filiA{to{transform:translate(240px,240px)}}
+  @keyframes filiB{to{transform:translate(-360px,360px)}}
+  @keyframes filiPulse{from{opacity:.45}to{opacity:.95}}
+  @keyframes filiEmpty{to{background-position:240px 240px}}
+  body::before{animation:filiA 120s linear infinite;will-change:transform}
+  body::after{animation:filiB 180s linear infinite,filiPulse 16s ease-in-out infinite alternate;will-change:transform,opacity}
+  body:has(#app.calm)::before,body:has(#app.calm)::after{animation:none}
+  .empty::after,td.empty::after{animation:filiEmpty 45s linear infinite}
+}
+/* 3D active (js/filigrane3d.js) : les motifs plats laissent la place aux objets en relief ; ils reviennent si WebGL est indisponible */
+html.fili3d body::before,html.fili3d body::after{display:none}
+/* cartes légèrement translucides : les objets 3D se devinent derrière le contenu (champs de saisie et boutons restent pleins) */
+html.fili3d:not([data-theme=dark]) .card,html.fili3d:not([data-theme=dark]) .dslider,html.fili3d:not([data-theme=dark]) .role{background-color:rgba(255,255,255,.82)}
+@media print{body::before,body::after,.empty::after,td.empty::after{display:none}}
+/* filigrane:end */
+#tab-dash{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v5h-8zM13 11h8v10h-8zM3 14h8v7H3z'/%3E%3C/svg%3E")}
+#tab-users{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 19v-1a5 5 0 0 0-3.5-4.8'/%3E%3C/svg%3E")}
+#tab-levels{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'/%3E%3C/svg%3E")}
+#tab-images{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M9 9h.01'/%3E%3C/svg%3E")}
+#tab-locks{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+#tab-log{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'/%3E%3C/svg%3E")}
+#tab-billing{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5h20v14H2zM2 10h20M6 15h4'/%3E%3C/svg%3E")}
+#tab-est{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21V8l8-5 8 5v13zM9 21v-6h6v6M8 11h2M14 11h2'/%3E%3C/svg%3E")}
+#tab-system{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01'/%3E%3C/svg%3E")}
+
+/* ===== Administration : menu à gauche, relief, filigranes animés ===== */
+:root{--side:276px;--hi:rgba(255,255,255,.92);--edge:rgba(11,80,52,.10);--ease:cubic-bezier(.2,.8,.2,1);
+  --sh-rest:0 1px 2px rgba(10,44,30,.10),0 12px 22px -12px rgba(10,60,40,.32);--sh-lift:0 2px 4px rgba(10,44,30,.10),0 26px 36px -16px rgba(10,60,40,.45)}
+body{background-color:#f6f1e3}
+.card,.panel,.figures div,.lvl,.imgcard,.kv div{box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--edge),var(--sh-rest)}
+.panel.free{box-shadow:none}.card{border-top:4px solid var(--o)}
+.figures div{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12),0 4px 0 rgba(0,0,0,.2),0 16px 22px -10px rgba(10,60,40,.5);position:relative;overflow:hidden}
+.figures div::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%);pointer-events:none}
+.figures{gap:16px;margin-bottom:20px}
+button{box-shadow:inset 0 1px 0 var(--hi),0 1px 2px rgba(10,44,30,.10)}
+button.primary{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #064a2e,0 10px 14px -6px rgba(6,74,46,.5)}
+button.primary:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 #064a2e}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b2);box-shadow:0 0 0 4px rgba(0,158,96,.18)}
+table tbody tr{transition:background .15s}table tbody tr:hover{background:#faf6ea}
+th{letter-spacing:.01em}
+td.empty{padding:56px 16px;font-weight:600}
+.panel:not(.free){overflow:hidden}
+.hero{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 #06402a,0 22px 30px -16px rgba(6,74,46,.6)}
+.hero .pic{box-shadow:0 14px 24px -10px rgba(0,0,0,.5)}
+.privacy{max-width:760px}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes settle{from{opacity:0;transform:perspective(900px) rotateX(6deg) translateY(16px)}}
+  .panel:not([hidden]),.hero,.figures div{animation:settle .6s var(--ease) backwards}
+  .figures div:nth-child(2){animation-delay:.05s}.figures div:nth-child(3){animation-delay:.1s}.figures div:nth-child(4){animation-delay:.15s}.figures div:nth-child(5){animation-delay:.2s}.figures div:nth-child(6){animation-delay:.25s}
+  @keyframes sidefili{to{background-position:0 240px}}
+  @keyframes sheen{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+}
+
+/* --- grand écran : le menu passe à gauche, comme dans une vraie console d'administration --- */
+@media (min-width:980px){
+  body:has(#app:not([hidden])) main{margin:0 0 0 var(--side);max-width:none;padding:0 34px 90px}
+  body:has(#app:not([hidden])) .band{margin-left:var(--side)}
+  #app::before{content:"";position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:10;
+    background:radial-gradient(120% 60% at 0% 0%,#10805a 0%,rgba(16,128,90,0) 60%),linear-gradient(180deg,#0a5d3b 0%,#07402b 100%);
+    box-shadow:inset -1px 0 0 rgba(255,255,255,.08),10px 0 34px -12px rgba(5,40,26,.55)}
+  #app::after{content:"";position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:11;pointer-events:none;background:var(--fili-w) 0 0/240px 240px}
+  @media (prefers-reduced-motion:no-preference){#app::after{animation:sidefili 60s linear infinite}}
+  #app>.top{display:contents}
+  #app .brand{position:fixed;left:0;top:0;width:var(--side);z-index:21;padding:26px 22px 20px;color:#fff;align-items:center;gap:14px}
+  #app .brand img{width:46px;height:46px;border-radius:13px;background:#fff;box-shadow:inset 0 1px 0 #fff,0 10px 18px -6px rgba(0,0,0,.55)}
+  #app .brand h1{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  #app .brand p{font-size:12px;color:#b9dccb}
+  #app .tabs{position:fixed;left:0;top:104px;bottom:188px;width:var(--side);z-index:21;margin:0;padding:6px 14px;gap:4px;
+    flex-direction:column;flex-wrap:nowrap;overflow-y:auto;overflow-x:hidden;background:none;box-shadow:none;border-radius:0}
+  #app .tabs button{position:relative;flex:none;width:100%;min-height:46px;padding:0 14px 0 48px;justify-content:flex-start;text-align:left;border-radius:13px;
+    background:none;color:#cfe7db;font-size:14.5px;font-weight:600;box-shadow:none;transition:background .2s,color .2s,transform .25s var(--ease)}
+  #app .tabs button::before{content:"";position:absolute;left:15px;top:50%;width:20px;height:20px;margin-top:-10px;background:currentColor;
+    -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+  #app .tabs button:hover:not([aria-selected=true]){background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px)}
+  #app .tabs button[aria-selected=true]{background:linear-gradient(180deg,#fffdf6,#f0e9d6);color:var(--b);transform:translateX(6px);
+    box-shadow:inset 4px 0 0 var(--o),inset 0 1px 0 #fff,0 3px 0 rgba(0,0,0,.22),0 14px 20px -8px rgba(0,0,0,.55)}
+  #app .top-actions{position:fixed;left:0;bottom:0;width:var(--side);z-index:21;padding:16px 16px 20px;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.12)}
+  #app .top-actions button{width:100%;justify-content:flex-start;text-align:left;border-radius:12px;padding:0 16px;min-height:42px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;box-shadow:none}
+  #app .top-actions button:hover:not(:disabled){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+  #logout{background:rgba(255,255,255,.02)!important;color:#ffd9b0!important}
+  .figures{grid-template-columns:repeat(4,1fr)}.figures div:nth-child(7){grid-column:span 2}
+  .hero{margin-top:26px}
+  .alert{margin-top:22px}
+  .status{left:calc(50% + var(--side)/2)}
+}
+</style>
+</head>
+<body data-fili="admin">
+<div class="band" aria-hidden="true"></div>
+<main>
+
+  <!-- Connexion -->
+  <section id="login" class="login" hidden aria-labelledby="loginTitle">
+    <div class="inner">
+      <h1 id="loginTitle"> Administration Platud</h1>
+      <p class="lead">Accès réservé aux administrateurs. Connectez-vous avec votre compte Platud.</p>
+      <form id="loginForm" novalidate>
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <p class="err" id="loginErr" role="alert"></p>
+        <button class="primary" id="loginBtn" type="submit">Se connecter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Tableau de bord -->
+  <section id="app" hidden>
+    <header class="top">
+      <div class="brand">
+        <img src="favicon.png" alt="" width="40" height="40">
+        <div><h1>Administration Platud</h1><p id="who"></p></div>
+      </div>
+      <div class="top-actions">
+        <button id="account" type="button" aria-haspopup="dialog">Mon compte</button>
+        <button id="refresh" type="button">Actualiser</button>
+        <button id="logout" type="button">Se déconnecter</button>
+      </div>
+    </header>
+
+    <div class="alert" id="mustChange" role="alert" hidden>
+      <p>Vous utilisez encore le mot de passe par défaut. Changez-le maintenant : il est écrit dans les fichiers du projet.</p>
+      <button id="mustChangeBtn" type="button">Changer maintenant</button>
+    </div>
+
+    <section class="hero" aria-label="Bienvenue">
+      <div><h2 id="heroTitle">Bonjour </h2><p id="heroText">Voici l'état de Platud.</p><div id="heroPills"></div></div>
+      <div class="pic" aria-hidden="true"><img id="heroImg" alt=""></div>
+    </section>
+    <p class="privacy">Vous voyez les comptes et des compteurs. Les notes, devoirs et documents des élèves sont chiffrés : l'administration ne peut pas les lire.</p>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-dash" aria-controls="panel-dash" aria-selected="true" data-tab="dash" type="button"> Vue d'ensemble</button>
+      <button role="tab" id="tab-users" aria-controls="panel-users" aria-selected="false" tabindex="-1" data-tab="users" type="button"></button>
+      <button role="tab" id="tab-levels" aria-controls="panel-levels" aria-selected="false" tabindex="-1" data-tab="levels" type="button">Niveaux</button>
+      <button role="tab" id="tab-images" aria-controls="panel-images" aria-selected="false" tabindex="-1" data-tab="images" type="button"> Images</button>
+      <button role="tab" id="tab-locks" aria-controls="panel-locks" aria-selected="false" tabindex="-1" data-tab="locks" type="button"></button>
+      <button role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1" data-tab="log" type="button"></button>
+      <button role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" tabindex="-1" data-tab="billing" type="button">Abonnements</button>
+      <button role="tab" id="tab-est" aria-controls="panel-est" aria-selected="false" tabindex="-1" data-tab="est" type="button">Établissements</button>
+      <button role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-tab="system" type="button"> Système</button>
+    </div>
+
+    <div class="panel free" id="panel-dash" role="tabpanel" aria-labelledby="tab-dash">
+      <dl class="figures" id="figures" aria-label="Chiffres clés"></dl>
+      <div class="grid">
+        <section class="card wide"><h3>Croissance des comptes</h3><p class="sub">Total cumulé sur 90 jours</p><div id="chGrowth"></div></section>
+        <section class="card"><h3>Inscriptions</h3><p class="sub">30 derniers jours</p><div id="chSignups"></div></section>
+        <section class="card"><h3>Profils</h3><p class="sub">Adultes, mineurs, accord parental</p><div id="chProfiles"></div></section>
+        <section class="card"><h3>Dernières inscriptions</h3><p class="sub">Les 6 plus récentes</p><ul class="list" id="recent"></ul></section>
+        <section class="card"><h3>À surveiller</h3><p class="sub">Ce qui demande peut-être votre attention</p><ul class="list watch" id="watch"></ul>
+          <div class="quick"><button type="button" class="primary" data-go="images">Changer les images</button><button type="button" data-go="users">Voir les comptes</button><button type="button" data-go="levels">Régler les niveaux</button></div></section>
+      </div>
+    </div>
+
+    <div class="panel free" id="panel-levels" role="tabpanel" aria-labelledby="tab-levels" hidden>
+      <div class="card"><h3>Niveaux</h3><p class="sub">Chaque niveau est indépendant : titre, phrase d'accueil, couleur, photo, difficulté des quiz et conseils. Un champ vide garde la valeur d'origine. Après enregistrement, l'appli se met à jour toute seule chez les élèves (en moins d'une minute).</p><div class="lvls" id="lvlGrid"></div></div>
+    </div>
+
+    <div class="panel free" id="panel-images" role="tabpanel" aria-labelledby="tab-images" hidden>
+      <div class="card"><h3>Images de l'application</h3>
+        <p class="sub">Remplacez les photos affichées dans Platud. L'image est réduite et compressée automatiquement ; l'original n'est jamais supprimé (« Rétablir » le remet).
+        Utilisez uniquement des photos dont vous avez les droits. Les élèves voient le changement au prochain chargement de l'appli.</p>
+        <div class="imgs" id="imgsGrid" style="padding:6px 0 0"></div></div>
+    </div>
+
+    <div class="panel" id="panel-users" role="tabpanel" aria-labelledby="tab-users">
+      <div class="search">
+        <div><label for="q">Rechercher un compte</label><input id="q" type="search" placeholder="Adresse e-mail ou début d'adresse" autocomplete="off"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <div class="scroll">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader">Compte</th><th role="columnheader">Profil et abonnement</th><th role="columnheader">Inscrit le</th><th role="columnheader">Données</th><th role="columnheader">Appareils connectés</th><th role="columnheader">Actions</th></tr></thead>
+          <tbody id="usersBody" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-locks" role="tabpanel" aria-labelledby="tab-locks" hidden>
+      <div class="head"><h2>Blocages en cours</h2><p>Après trop d'échecs, une adresse IP ou un compte est bloqué quelques minutes. Vous pouvez lever un blocage si une vraie personne est bloquée par erreur.</p></div>
+      <div class="scroll">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader">Cause</th><th role="columnheader">Concerné</th><th role="columnheader">Échecs</th><th role="columnheader">Se débloque dans</th><th role="columnheader">Action</th></tr></thead>
+          <tbody id="locksBody" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <div class="head"><h2>Journal d'administration</h2><p>Les 100 dernières actions faites depuis cette page.</p></div>
+      <div class="scroll">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader">Date</th><th role="columnheader">Administrateur</th><th role="columnheader">Action</th><th role="columnheader">Concerné</th></tr></thead>
+          <tbody id="logBody" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel free" id="panel-billing" role="tabpanel" aria-labelledby="tab-billing" hidden>
+      <div id="billingBody"></div>
+    </div>
+
+    <div class="panel free" id="panel-est" role="tabpanel" aria-labelledby="tab-est" hidden>
+      <div id="estBody"></div>
+    </div>
+
+    <div class="panel free" id="panel-system" role="tabpanel" aria-labelledby="tab-system" hidden>
+      <div class="card"><h3>État du serveur</h3><p class="sub">Informations techniques, sans aucune donnée d'élève.</p><dl class="kv" id="sysKv" style="padding:0"></dl></div>
+      <div class="card" style="margin-top:14px"><h3>Bon à savoir</h3><ul class="list"><li><span>Sauvegarde</span><span>Copiez le dossier « donnees » (comptes, clé, images)</span></li><li><span>Images remplacées</span><span>Dossier donnees/img</span></li><li><span>Mot de passe oublié</span><span>Voir docs/ADMIN.md</span></li></ul></div>
+    </div>
+  </section>
+</main>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
+
+<dialog id="credDlg" aria-labelledby="credTitle">
+  <form id="credForm" novalidate>
+    <h2 id="credTitle">Mon compte administrateur</h2>
+    <p class="hint">Changez l'adresse e-mail, le mot de passe, ou les deux. Laissez vide ce que vous ne voulez pas changer.</p>
+
+    <label for="credEmail">Adresse e-mail</label>
+    <input id="credEmail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+
+    <label for="credNext">Nouveau mot de passe</label>
+    <input id="credNext" type="password" autocomplete="new-password">
+    <p class="hint">10 caractères au minimum, pas de mot de passe courant, pas votre adresse e-mail.</p>
+
+    <label for="credNext2">Retapez le nouveau mot de passe</label>
+    <input id="credNext2" type="password" autocomplete="new-password">
+
+    <fieldset>
+      <legend>Pour valider</legend>
+      <label for="credCurrent" style="margin-top:8px">Mot de passe actuel</label>
+      <input id="credCurrent" type="password" autocomplete="current-password" required>
+    </fieldset>
+
+    <label class="check"><input id="credShow" type="checkbox"> Afficher les mots de passe</label>
+    <p class="err" id="credErr" role="alert"></p>
+    <div class="dlg-actions">
+      <button id="credCancel" type="button">Annuler</button>
+      <button id="credOk" class="primary" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <h2 id="dlgTitle"></h2>
+  <p id="dlgText"></p>
+  <div id="dlgTypeWrap" hidden>
+    <label for="dlgInput" id="dlgTypeLabel"></label>
+    <input id="dlgInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <div class="dlg-actions">
+    <button id="dlgCancel" type="button">Annuler</button>
+    <button id="dlgOk" type="button"></button>
+  </div>
+</dialog>
+
+<script src="admin.js"></script>
+<script src="js/filigrane3d.js"></script></body>
+</html>

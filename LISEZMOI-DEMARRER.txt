@@ -1,0 +1,52 @@
+PLATUD : DÉMARRER L'APPLICATION ET L'ADMINISTRATION
+===================================================
+
+Un seul serveur fait tout :
+  - la CONNEXION et les espaces (élève, étudiant, enseignant, parent, établissement) ->  http://localhost:3000
+  - l'ADMINISTRATION GÉNÉRALE (pour vous)  ->  http://localhost:3000/admin
+  Tout le monde doit avoir un compte : chacun est conduit vers sa page après connexion.
+
+AVANT LA PREMIÈRE FOIS (une seule fois)
+  Installez Node.js, version LTS (22.5 ou plus) : https://nodejs.org
+
+DÉMARRER
+  Windows : double-cliquez sur  demarrer.bat
+  Mac / Linux : dans un terminal, tapez  ./demarrer.sh   (ou  node lancer.js)
+
+  Première fois : un compte administrateur est créé tout seul. La fenêtre noire affiche
+  son adresse et son mot de passe ALÉATOIRE (affiché une seule fois : notez-le). Le navigateur s'ouvre
+  ensuite sur l'application et sur la page d'administration.
+
+VOTRE COMPTE ADMINISTRATEUR (déjà créé)
+  Adresse par défaut      : admin@platud.ci
+  Mot de passe            : affiché dans la fenêtre noire au premier démarrage
+  1. Ouvrez /admin et connectez-vous avec ces deux informations. (Mot de passe perdu : reinitialiser-mot-de-passe.bat en génère un nouveau.)
+  2. La fenêtre « Mon compte » s'ouvre : saisissez votre vraie adresse e-mail et un nouveau
+     mot de passe, puis le mot de passe par défaut pour valider. Vous pouvez la rouvrir à tout
+     moment avec le bouton « Mon compte » en haut de la page.
+  CHANGEZ ce mot de passe provisoire dès la première connexion.
+  Les autres personnes créent leur compte sur la page de connexion (élève, étudiant, enseignant ou parent) : elles n'ont pas accès à /admin. Les administrateurs d'établissement se créent depuis /admin, onglet Établissements.
+
+CHAQUE JOUR
+  Double-clic sur demarrer.bat, puis laissez la fenêtre noire ouverte.
+  Pour arrêter : fermez la fenêtre noire (ou Ctrl + C).
+
+VOS DONNÉES
+  Tout est dans le dossier  donnees  (créé au premier démarrage) :
+    - platud.db   : les comptes et les données des élèves (chiffrées)
+    - config.json : la clé secrète
+  SAUVEGARDEZ ce dossier. Sans config.json, platud.db est illisible pour toujours.
+  Ne l'envoyez jamais à quelqu'un et ne le mettez pas sur GitHub (déjà exclu de Git).
+
+CHANGER L'ADRESSE OU LE MOT DE PASSE DE L'ADMINISTRATEUR
+  Dans /admin, bouton « Mon compte ». Rien d'autre à faire.
+  Changer de port : node lancer.js --port 3001
+
+EN CAS DE PROBLÈME
+  "Node.js n'est pas installé"      -> installez-le (lien ci-dessus), puis relancez.
+  "Le port 3000 est déjà utilisé"   -> Platud est déjà ouvert ailleurs, fermez-le.
+  Connexion à /admin refusée        -> vérifiez l'adresse et le mot de passe (5 échecs = blocage de 15 minutes).
+  Mot de passe administrateur oublié -> voir docs/ADMIN.md, section « Mot de passe oublié ».
+
+IMPORTANT : ce mode (ordinateur personnel) sert à utiliser et tester Platud chez vous.
+Pour le mettre en ligne, voir docs/HEBERGEMENT.md et docs/PUBLICATION.md.

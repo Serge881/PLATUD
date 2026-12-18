@@ -1,0 +1,14 @@
+# Ce que vous devez faire vous-même (je ne peux pas le faire à votre place)
+- [ ] **Paiement** : choisir le prestataire Mobile Money (Orange Money, MTN MoMo), obtenir les accès officiels, faire écrire/valider les adaptateurs (`server/providers/README.md`), recette en sandbox puis en réel. Tant que ce n'est pas fait, personne ne peut payer.
+- [ ] **Abonnement** : définir les conditions de remboursement et de résiliation ; les faire relire avec les CGU.
+- [ ] **Recette manuelle** de toutes les pages dans un vrai navigateur et sur téléphone (voir `SUIVI.md`).
+- [ ] **Faire relire les textes légaux par un juriste** (`js/legal.js` : mentions, confidentialité, CGU, cookies, gratuité). Remplir tous les champs surlignés « À COMPLÉTER ».
+- [ ] **Formalités ARTCI** : vérifier la déclaration / autorisation de traitement de données personnelles applicable (loi n° 2013-450 — référence à confirmer).
+- [ ] **Âge minimum / accord parental** : valider le seuil de 15 ans avec un juriste ; décider comment vérifier l'accord (la case actuelle est déclarative).
+- [ ] **Droits des images** : prouver les droits des photos de `img/` et l'accord des personnes (notamment des mineurs). Plusieurs semblent générées par IA : décider si vous les gardez.
+- [ ] **Polices** : l'application n'embarque pas de police ; Google Fonts est facultative et soumise au consentement.
+- [ ] **Hébergeur** : choisir, créer le compte, configurer HTTPS et les variables (`docs/CONFIGURATION.md`).
+- [ ] **Clés** : générer `PLATUD_MASTER_KEY`, la **sauvegarder dans un endroit sûr séparé**, créer la clé API de l'assistant et surveiller les coûts.
+- [ ] **Sauvegardes du serveur** : planifier la copie du fichier de base.
+- [ ] **Récupération de mot de passe** : non fournie (pas d'envoi d'e-mails). Décider si vous voulez un service d'e-mails (dans ce cas, ajouter un lien de désinscription à chaque message).
+- [ ] **Tests sur vrais appareils** (Android, iPhone, Safari, Firefox) : non réalisés par moi.

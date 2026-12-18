@@ -1,0 +1,3 @@
+Dépose ici tes vraies photos (JPG, 1200x600 conseillé, moins de 300 Ko chacune) :
+hero.jpg (accueil), study.jpg (tableau de bord), girl.jpg (notes), books.jpg (devoirs), laptop.jpg (documents), building.jpg (inscription/profil), robot.jpg (assistant).
+Sans fichier, l'application affiche une illustration vectorielle nette. Utilise des photos dont tu as les droits (les tiennes, ou des banques libres de droits).
